@@ -26,6 +26,8 @@ Telegram-бот для мониторинга инфраструктуры Ян�
 Настройка и запуск
 
 
+# ENV
+Переименовать файл .env_example -- > .env и заполнить его
 
 # Создать сервисный аккаунт
 yc iam service-account create --name bot-monitor-sa
