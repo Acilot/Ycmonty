@@ -1,0 +1,54 @@
+version: '3.3'
+
+services:
+  yc-monitor-bot:
+    build: .
+    container_name: yc-monitor-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./keys:/app/keys:ro
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./ollama:/app/ollama
+      - ./src:/app/src:ro
+    environment:
+      - BOT_MODE=daemon
+      - PYTHONPATH=/app/src
+    depends_on:
+      - ollama
+    networks:
+      - yc-monitor-network
+
+  yc-monitor-collector:
+    build: .
+    container_name: yc-monitor-collector
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./keys:/app/keys:ro
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./src:/app/src:ro
+    environment:
+      - BOT_MODE=collector
+      - PYTHONPATH=/app/src
+    networks:
+      - yc-monitor-network
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    volumes:
+      - ./ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    networks:
+      - yc-monitor-network
+
+networks:
+  yc-monitor-network:
+    driver: bridge

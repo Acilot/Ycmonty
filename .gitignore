@@ -1,0 +1,10 @@
+.env
+keys/
+data/*.db
+logs/
+ollama/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.log
